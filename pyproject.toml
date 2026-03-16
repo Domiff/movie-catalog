@@ -1,0 +1,23 @@
+[project]
+name = "moviecatalog"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "dmitriy levykin",email = "dmlegasy@gmail.com"}
+]
+readme = "README.md"
+requires-python = "^3.12"
+dependencies = [
+    "django (>=6.0.3,<7.0.0)",
+    "django-modern-rest[msgspec] (>=0.2.0,<0.3.0)",
+    "django-stubs[compatible-mypy] (>=5.2.9,<6.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.group.dev.dependencies]
+mypy = "^1.19.1"
+
