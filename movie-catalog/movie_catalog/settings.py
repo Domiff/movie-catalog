@@ -36,9 +36,10 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "dmr",
+
     "django.contrib.staticfiles",
 
-    "dmr",
 
     "movie.apps.MovieConfig",
 ]
