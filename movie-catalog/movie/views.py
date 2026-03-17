@@ -1,8 +1,4 @@
-from typing import List
-
 import msgspec
-from django.forms.models import model_to_dict, fields_for_model
-from django.db.models import Model
 from dmr import Controller, Blueprint, Body, Path
 from dmr.plugins.msgspec import MsgspecSerializer
 
