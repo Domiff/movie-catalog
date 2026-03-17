@@ -21,4 +21,4 @@ class PostMovieShema(_BaseMovieShema):
     pass
 
 
-fields = list(GetMovieShema.__struct_fields__)
+fields = GetMovieShema.__struct_fields__
