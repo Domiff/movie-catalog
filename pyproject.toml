@@ -3,14 +3,17 @@ name = "moviecatalog"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "dmitriy levykin",email = "dmlegasy@gmail.com"}
+    {name = "dmitriy levykin", email = "dmlegasy@gmail.com"}
 ]
 readme = "README.md"
 requires-python = "^3.12"
 dependencies = [
     "django (>=6.0.3,<7.0.0)",
-    "django-modern-rest[msgspec] (>=0.2.0,<0.3.0)",
+    "django-modern-rest[msgspec] (>=0.2.0,<=0.8.0)",
     "django-stubs[compatible-mypy] (>=5.2.9,<6.0.0)",
+    "daphne (>=4.2.1,<5.0.0)",
+    "django-cors-headers (>=4.9.0,<5.0.0)",
+    "pyjwt (>=2.12.1,<3.0.0)",
 ]
 
 
