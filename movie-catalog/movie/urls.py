@@ -3,20 +3,20 @@ from dmr.openapi import build_schema
 from dmr.openapi.views import OpenAPIJsonView, SwaggerView
 from dmr.routing import Router, path
 
-from .views import MovieListCreateController, MovieRetrieveUpdateDestroyController
+from .views import MovieController, MoviesController
 
 router = Router(
     "api/",
     [
         path(
             "movies/",
-            MovieListCreateController.as_view(),
-            name="movies_list_create",
+            MoviesController.as_view(),
+            name="movies",
         ),
         path(
             "movies/<int:id>/",
-            MovieRetrieveUpdateDestroyController.as_view(),
-            name="movie_detail",
+            MovieController.as_view(),
+            name="movie",
         ),
     ],
 )
