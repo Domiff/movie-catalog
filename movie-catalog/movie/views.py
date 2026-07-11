@@ -3,60 +3,60 @@ from dmr import Body, Controller, Path
 from dmr.plugins.msgspec import MsgspecSerializer
 
 from .repository import movie_repository
-from .schemas import GetMovieShema, PathMovieIDShema, PostMovieShema
+from .schemas import MessageOut, MovieIDPathIn, MovieIn, MovieOut
 
 
 class ListMoviesController(Controller[MsgspecSerializer]):
-    async def get(self) -> list[GetMovieShema]:
+    async def get(self) -> list[MovieOut]:
         rows = await movie_repository.list_movies()
-        return msgspec.convert(rows, list[GetMovieShema])
+        return msgspec.convert(rows, list[MovieOut])
 
 
 class RetrieveMovieController(Controller[MsgspecSerializer]):
-    async def get(self, parsed_path: Path[PathMovieIDShema]) -> GetMovieShema:
+    async def get(self, parsed_path: Path[MovieIDPathIn]) -> MovieOut:
         row = await movie_repository.get_movie(parsed_path.id)
-        return msgspec.convert(row, GetMovieShema)
+        return msgspec.convert(row, MovieOut)
 
 
 class CreateMovieController(Controller[MsgspecSerializer]):
-    async def post(self, parsed_body: Body[PostMovieShema]) -> GetMovieShema:
+    async def post(self, parsed_body: Body[MovieIn]) -> MovieOut:
         row = await movie_repository.create_movie(
             title=parsed_body.title,
             description=parsed_body.description,
         )
-        return msgspec.convert(row, GetMovieShema)
+        return msgspec.convert(row, MovieOut)
 
 
 class UpdateMovieController(Controller[MsgspecSerializer]):
     async def put(
         self,
-        parsed_body: Body[PostMovieShema],
-        parsed_path: Path[PathMovieIDShema],
-    ) -> GetMovieShema:
+        parsed_body: Body[MovieIn],
+        parsed_path: Path[MovieIDPathIn],
+    ) -> MovieOut:
         row = await movie_repository.update_movie(
             parsed_path.id,
             title=parsed_body.title,
             description=parsed_body.description,
         )
-        return msgspec.convert(row, GetMovieShema)
+        return msgspec.convert(row, MovieOut)
 
     async def patch(
         self,
-        parsed_body: Body[PostMovieShema],
-        parsed_path: Path[PathMovieIDShema],
-    ) -> GetMovieShema:
+        parsed_body: Body[MovieIn],
+        parsed_path: Path[MovieIDPathIn],
+    ) -> MovieOut:
         row = await movie_repository.update_movie(
             parsed_path.id,
             title=parsed_body.title,
             description=parsed_body.description,
         )
-        return msgspec.convert(row, GetMovieShema)
+        return msgspec.convert(row, MovieOut)
 
 
 class DeleteMovieController(Controller[MsgspecSerializer]):
-    async def delete(self, parsed_path: Path[PathMovieIDShema]) -> dict[str, str]:
+    async def delete(self, parsed_path: Path[MovieIDPathIn]) -> MessageOut:
         await movie_repository.delete_movie(parsed_path.id)
-        return {"message": "Deleted movie"}
+        return MessageOut(message="Deleted movie")
 
 
 class MovieListCreateController(ListMoviesController, CreateMovieController):

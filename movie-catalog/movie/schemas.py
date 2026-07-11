@@ -3,22 +3,24 @@ from datetime import date
 import msgspec
 
 
-class PathMovieIDShema(msgspec.Struct):
+class MovieIDPathIn(msgspec.Struct):
     id: int
 
 
-class _BaseMovieShema(msgspec.Struct):
+class MovieIn(msgspec.Struct):
     title: str
     description: str
 
 
-class GetMovieShema(_BaseMovieShema):
+class MovieOut(msgspec.Struct):
     id: int
+    title: str
+    description: str
     creation_date: date
 
 
-class PostMovieShema(_BaseMovieShema):
-    pass
+class MessageOut(msgspec.Struct):
+    message: str
 
 
-fields = GetMovieShema.__struct_fields__
+fields = MovieOut.__struct_fields__
